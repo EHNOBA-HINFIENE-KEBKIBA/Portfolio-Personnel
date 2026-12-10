@@ -11,7 +11,7 @@ function Footer() {
           {/* IDENTITÉ */}
           <div className="col-lg-3 col-md-6">
             <a href="#accueil" className="footer-brand">
-              EHK-<span>EHNOBA</span>
+              Keb<span>.Dev</span>
             </a>
 
             <p className="footer-description">
