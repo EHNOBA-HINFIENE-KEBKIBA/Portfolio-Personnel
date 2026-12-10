@@ -1,14 +1,17 @@
 
+import { usePreferences } from '../preferences';
 import '../styles/Competences.css';
 
 function Competences() {
+  const { copy } = usePreferences();
+
   return (
     <section id="competences" className="competences-section">
       <div className="container">
 
         <div className="section-title">
-          <p>MON SAVOIR-FAIRE</p>
-          <h2>Mes compétences</h2>
+          <p>{copy.skills.eyebrow}</p>
+          <h2>{copy.skills.title}</h2>
         </div>
 
         <div className="row g-4">
@@ -16,7 +19,7 @@ function Competences() {
           {/* DEVELOPPEMENT WEB */}
           <div className="col-md-6 col-lg-3">
             <div className="competence-card">
-              <h3>Développement web</h3>
+              <h3>{copy.skills.web}</h3>
 
               <div className="competence-list">
                 <div className="competence-item">
@@ -74,7 +77,7 @@ function Competences() {
           {/* BASES DE DONNEES */}
           <div className="col-md-6 col-lg-3">
             <div className="competence-card">
-              <h3>Bases de données</h3>
+              <h3>{copy.skills.databases}</h3>
 
               <div className="competence-list">
                 <div className="competence-item">
@@ -98,7 +101,7 @@ function Competences() {
           {/* OUTILS ET TECHNOLOGIES */}
           <div className="col-md-6 col-lg-3">
             <div className="competence-card">
-              <h3>Outils et technologies</h3>
+              <h3>{copy.skills.tools}</h3>
 
               <div className="competence-list">
                 <div className="competence-item">
@@ -114,13 +117,13 @@ function Competences() {
                 <div className="competence-item">
                   <i className="devicon-flutter-plain colored"></i>
                   <span>Flutter</span>
-                  <small>En apprentissage</small>
+                  <small>{copy.skills.learning}</small>
                 </div>
 
                 <div className="competence-item">
                   <i className="devicon-dart-plain colored"></i>
                   <span>Dart</span>
-                  <small>En apprentissage</small>
+                  <small>{copy.skills.learning}</small>
                 </div>
                 <div className="competence-item">
                     <i className="devicon-figma-plain colored"></i>

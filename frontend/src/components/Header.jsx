@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
+import { usePreferences } from '../preferences';
 import '../styles/Header.css';
 
 const navigationItems = [
-  { label: 'Accueil', href: '#accueil', icon: 'bi-house-door-fill' },
-  { label: 'À propos', href: '#apropos', icon: 'bi-person-fill' },
-  { label: 'Éducation', href: '#education', icon: 'bi-mortarboard-fill' },
-  { label: 'Compétences', href: '#competences', icon: 'bi-lightning-charge-fill' },
-  { label: 'Services', href: '#services', icon: 'bi-briefcase-fill' },
-  { label: 'Projets', href: '#projets', icon: 'bi-folder-fill' },
-  { label: 'Contact', href: '#contact', icon: 'bi-envelope-fill' },
+  { key: 'home', href: '#accueil', icon: 'bi-house-door-fill' },
+  { key: 'about', href: '#apropos', icon: 'bi-person-fill' },
+  { key: 'education', href: '#education', icon: 'bi-mortarboard-fill' },
+  { key: 'skills', href: '#competences', icon: 'bi-lightning-charge-fill' },
+  { key: 'services', href: '#services', icon: 'bi-briefcase-fill' },
+  { key: 'projects', href: '#projets', icon: 'bi-folder-fill' },
+  { key: 'contact', href: '#contact', icon: 'bi-envelope-fill' },
 ];
 
 function Header() {
+  const { language, setLanguage, theme, setTheme, copy } = usePreferences();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeHref, setActiveHref] = useState('#accueil');
   const menuButtonRef = useRef(null);
@@ -122,8 +124,34 @@ function Header() {
     };
   }, []);
 
+  const renderPreferenceControls = (className) => (
+    <div className={`header-preferences ${className}`}>
+      <button
+        className="preference-button language-button"
+        type="button"
+        aria-label={copy.controls.switchLanguage}
+        aria-pressed={language === 'en'}
+        onClick={() => setLanguage(language === 'fr' ? 'en' : 'fr')}
+      >
+        {language === 'fr' ? 'EN' : 'FR'}
+      </button>
+      <button
+        className="preference-button theme-button"
+        type="button"
+        aria-label={theme === 'dark' ? copy.controls.switchTheme : copy.controls.themeDark}
+        aria-pressed={theme === 'light'}
+        onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+      >
+        <i
+          className={`bi ${theme === 'dark' ? 'bi-sun' : 'bi-moon-stars'}`}
+          aria-hidden="true"
+        ></i>
+      </button>
+    </div>
+  );
+
   const renderNavigationLinks = (onNavigate, showIcons = false) =>
-    navigationItems.map(({ label, href, icon }) => {
+    navigationItems.map(({ key, href, icon }) => {
       const isActive = activeHref === href;
 
       return (
@@ -134,7 +162,7 @@ function Header() {
             href={href}
             onClick={onNavigate}
           >
-            <span>{label}</span>
+            <span>{copy.nav[key]}</span>
             {showIcons && <i className={`bi ${icon}`} aria-hidden="true"></i>}
           </a>
         </li>
@@ -156,7 +184,9 @@ function Header() {
               type="button"
               aria-controls="mobileNavigation"
               aria-expanded={isMenuOpen}
-              aria-label={isMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+              aria-label={
+                isMenuOpen ? copy.controls.closeMenu : copy.controls.openMenu
+              }
               onClick={() => setIsMenuOpen((open) => !open)}
             >
               <span className="navbar-toggler-icon"></span>
@@ -167,6 +197,7 @@ function Header() {
                 {renderNavigationLinks()}
               </ul>
             </div>
+            {renderPreferenceControls('desktop-preferences')}
           </div>
         </nav>
       </header>
@@ -179,7 +210,7 @@ function Header() {
         <button
           className="mobile-drawer-backdrop"
           type="button"
-          aria-label="Fermer le menu"
+          aria-label={copy.controls.closeMenu}
           tabIndex={-1}
           onClick={() => setIsMenuOpen(false)}
         />
@@ -189,22 +220,23 @@ function Header() {
           id="mobileNavigation"
           role="dialog"
           aria-modal="true"
-          aria-label="Menu de navigation"
+          aria-label={copy.controls.menuDialog}
         >
           <button
             ref={closeButtonRef}
             className="mobile-drawer-close"
             type="button"
-            aria-label="Fermer le menu"
+            aria-label={copy.controls.closeMenu}
             onClick={() => setIsMenuOpen(false)}
           >
             <i className="bi bi-x-lg" aria-hidden="true"></i>
           </button>
-          <nav aria-label="Navigation principale">
+          <nav aria-label={copy.controls.navigation}>
             <ul className="navbar-nav">
               {renderNavigationLinks(() => setIsMenuOpen(false), true)}
             </ul>
           </nav>
+          {renderPreferenceControls('mobile-preferences')}
         </aside>
       </div>
     </>

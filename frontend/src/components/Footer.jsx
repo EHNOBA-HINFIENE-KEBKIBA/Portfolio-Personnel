@@ -1,7 +1,10 @@
 
+import { usePreferences } from '../preferences';
 import '../styles/Footer.css';
 
 function Footer() {
+  const { copy } = usePreferences();
+
   return (
     <footer className="footer-section">
       <div className="container">
@@ -14,36 +17,32 @@ function Footer() {
               Keb<span>.Dev</span>
             </a>
 
-            <p className="footer-description">
-              Développeur Full-Stack passionné par le développement
-              informatique, la Data et l'intelligence artificielle.
-              Je conçois des solutions numériques modernes et utiles.
-            </p>
+            <p className="footer-description">{copy.footer.description}</p>
           </div>
 
           {/* NAVIGATION EN DEUX COLONNES */}
           <div className="col-lg-3 col-md-6">
-            <h4 className="footer-title">Navigation</h4>
+            <h4 className="footer-title">{copy.footer.navigation}</h4>
 
             <div className="footer-navigation">
               <div className="footer-links">
-                <a href="#accueil">Accueil</a>
-                <a href="#apropos">À propos</a>
-                <a href="#education">Formation</a>
-                <a href="#competences">Compétences</a>
+                <a href="#accueil">{copy.nav.home}</a>
+                <a href="#apropos">{copy.nav.about}</a>
+                <a href="#education">{copy.nav.education}</a>
+                <a href="#competences">{copy.nav.skills}</a>
               </div>
 
               <div className="footer-links">
-                <a href="#services">Services</a>
-                <a href="#projets">Projets</a>
-                <a href="#contact">Contact</a>
+                <a href="#services">{copy.nav.services}</a>
+                <a href="#projets">{copy.nav.projects}</a>
+                <a href="#contact">{copy.nav.contact}</a>
               </div>
             </div>
           </div>
 
           {/* CONTACT */}
           <div className="col-lg-3 col-md-6">
-            <h4 className="footer-title">Me contacter</h4>
+            <h4 className="footer-title">{copy.footer.contact}</h4>
 
             <div className="footer-contact">
 
@@ -77,7 +76,7 @@ function Footer() {
 
           {/* RÉSEAUX SOCIAUX */}
           <div className="col-lg-3 col-md-6">
-            <h4 className="footer-title">Réseaux sociaux</h4>
+            <h4 className="footer-title">{copy.footer.social}</h4>
 
             <div className="footer-socials">
               <a
@@ -117,11 +116,11 @@ function Footer() {
         <div className="footer-bottom">
           <p>
             © {new Date().getFullYear()} EHK-EHNOBA.
-            Tous droits réservés.
+            {copy.footer.rights}
           </p>
 
           <a href="#accueil" className="footer-back-top">
-            Retour en haut
+            {copy.footer.backToTop}
             <i className="bi bi-arrow-up"></i>
           </a>
         </div>

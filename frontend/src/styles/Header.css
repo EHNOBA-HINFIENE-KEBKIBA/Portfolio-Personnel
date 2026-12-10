@@ -127,6 +127,47 @@
     hue-rotate(160deg) brightness(100%);
 }
 
+.header-preferences {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.desktop-preferences {
+  margin-left: 14px;
+}
+
+.preference-button {
+  min-width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(0, 191, 255, 0.4);
+  border-radius: 10px;
+  background: rgba(0, 191, 255, 0.08);
+  color: #35b8ff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.preference-button:hover {
+  background: rgba(0, 191, 255, 0.18);
+  border-color: #00bfff;
+}
+
+.theme-button {
+  width: 40px;
+  font-size: 1.05rem;
+}
+
+.mobile-preferences {
+  justify-content: center;
+  margin: 4px 16px 0;
+  padding: 14px 0 18px;
+  border-top: 1px solid rgba(53, 184, 255, 0.15);
+}
+
 .mobile-drawer-layer {
   position: fixed;
   inset: 0;
@@ -255,6 +296,14 @@
     display: none !important;
   }
 
+  .desktop-preferences {
+    display: none;
+  }
+
+  .mobile-preferences {
+    display: flex;
+  }
+
   .mobile-drawer-backdrop {
     height: 100vh;
     height: 100dvh;
@@ -263,6 +312,10 @@
 
 @media (min-width: 992px) {
   .mobile-drawer-layer {
+    display: none;
+  }
+
+  .mobile-preferences {
     display: none;
   }
 }

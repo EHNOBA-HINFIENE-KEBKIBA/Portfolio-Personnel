@@ -1,7 +1,10 @@
 
+import { usePreferences } from '../preferences';
 import '../styles/Contact.css';
 
 function Contact() {
+  const { copy } = usePreferences();
+
   function handleSubmit(event) {
     event.preventDefault();
 
@@ -17,7 +20,7 @@ function Contact() {
     const email = formData.get('email');
     const sujet = formData.get('sujet');
     const message = formData.get('message');
-    const body = `Nom : ${nom}\nE-mail : ${email}\n\n${message}`;
+    const body = `${copy.contact.emailBodyName}: ${nom}\n${copy.contact.emailBodyEmail}: ${email}\n\n${message}`;
     const mailto = `mailto:ehnobahinfiene@gmail.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(body)}`;
 
     window.location.href = mailto;
@@ -28,12 +31,9 @@ function Contact() {
       <div className="container">
 
         <div className="section-title">
-          <p>RESTONS EN CONTACT</p>
-          <h2>Me contacter</h2>
-          <span>
-            Vous avez un projet ou une opportunité à partager ?
-            N'hésitez pas à me contacter.
-          </span>
+          <p>{copy.contact.eyebrow}</p>
+          <h2>{copy.contact.title}</h2>
+          <span>{copy.contact.intro}</span>
         </div>
 
         <div className="row g-4">
@@ -42,19 +42,16 @@ function Contact() {
           <div className="col-lg-5">
             <div className="contact-info">
 
-              <h3>Entrons en contact</h3>
+              <h3>{copy.contact.invitation}</h3>
 
-              <p>
-                Je reste disponible pour échanger autour de projets,
-                de collaborations et d'opportunités professionnelles.
-              </p>
+              <p>{copy.contact.availability}</p>
 
               <div className="contact-info-item">
                 <div className="contact-icon">
                   <i className="bi bi-envelope"></i>
                 </div>
                 <div>
-                  <h4>E-mail</h4>
+                  <h4>{copy.contact.email}</h4>
                   <span>ehnobahinfiene@gmail.com</span>
                 </div>
               </div>
@@ -64,9 +61,9 @@ function Contact() {
                   <i className="bi bi-github"></i>
                 </div>
                 <div>
-                  <h4>GitHub</h4>
+                  <h4>{copy.contact.github}</h4>
                   <a href="https://github.com/EHNOBA-HINFIENE-KEBKIBA" target="_blank" rel="noopener noreferrer">
-                    Voir mon profil
+                    {copy.contact.viewProfile}
                   </a>
                 </div>
               </div>
@@ -77,7 +74,7 @@ function Contact() {
                 </div>
                 <div>
                   <a href="https://www.linkedin.com/in/ehnoba-hinfiene-kebkiba-b078573a5/" target="_blank" rel="noopener noreferrer">
-                    LinkedIn
+                    {copy.contact.linkedin}
                   </a>
                 </div>
               </div>
@@ -87,9 +84,9 @@ function Contact() {
                   <i className="bi bi-facebook"></i>
                 </div>
                 <div>
-                  <h4>Facebook</h4>
+                  <h4>{copy.contact.facebook}</h4>
                   <a href="https://www.facebook.com/kebkiba.ehnobahinfine" target="_blank" rel="noopener noreferrer">
-                    Voir mon profil
+                    {copy.contact.viewProfile}
                   </a>
                 </div>
               </div>
@@ -99,9 +96,9 @@ function Contact() {
                   <i className="bi bi-whatsapp"></i>
                 </div>
                 <div>
-                  <h4>WhatsApp</h4>
+                  <h4>{copy.contact.whatsapp}</h4>
                   <a href="https://wa.me/23566822338" target="_blank" rel="noopener noreferrer">
-                    Écrire sur WhatsApp
+                    {copy.contact.writeWhatsapp}
                   </a>
                 </div>
               </div>
@@ -112,7 +109,7 @@ function Contact() {
                   <i className="bi bi-telephone"></i>
                 </div>
                 <div>
-                  <h4>Téléphone </h4>
+                  <h4>{copy.contact.phone}</h4>
                   <a href="tel:+23566822338">+235 66 82 23 38</a> <span>&</span> <a href="tel:+23599486157">+235 99 48 61 57</a>
                  </div>
               </div>
@@ -125,11 +122,11 @@ function Contact() {
           <div className="col-lg-7">
             <div className="contact-form">
 
-              <h3>Envoyer un message</h3>
+              <h3>{copy.contact.formTitle}</h3>
 
               <form onSubmit={handleSubmit}>
                 <div className="contact-honeypot" aria-hidden="true">
-                  <label htmlFor="website">Site web</label>
+                  <label htmlFor="website">{copy.contact.website}</label>
                   <input
                     type="text"
                     id="website"
@@ -141,62 +138,62 @@ function Contact() {
 
                 <div className="mb-3">
                   <label htmlFor="nom" className="form-label">
-                    Votre nom
+                    {copy.contact.name}
                   </label>
                   <input
                     type="text"
                     className="form-control"
                     id="nom"
                     name="nom"
-                    placeholder="Entrez votre nom"
+                    placeholder={copy.contact.namePlaceholder}
                     required
                   />
                 </div>
 
                 <div className="mb-3">
                   <label htmlFor="email" className="form-label">
-                    Votre adresse e-mail
+                    {copy.contact.emailLabel}
                   </label>
                   <input
                     type="email"
                     className="form-control"
                     id="email"
                     name="email"
-                    placeholder="exemple@email.com"
+                    placeholder={copy.contact.emailPlaceholder}
                     required
                   />
                 </div>
 
                 <div className="mb-3">
                   <label htmlFor="sujet" className="form-label">
-                    Sujet
+                    {copy.contact.subject}
                   </label>
                   <input
                     type="text"
                     className="form-control"
                     id="sujet"
                     name="sujet"
-                    placeholder="Objet de votre message"
+                    placeholder={copy.contact.subjectPlaceholder}
                     required
                   />
                 </div>
 
                 <div className="mb-3">
                   <label htmlFor="message" className="form-label">
-                    Votre message
+                    {copy.contact.message}
                   </label>
                   <textarea
                     className="form-control"
                     id="message"
                     name="message"
                     rows="5"
-                    placeholder="Écrivez votre message ici..."
+                    placeholder={copy.contact.messagePlaceholder}
                     required
                   ></textarea>
                 </div>
 
                 <button type="submit" className="contact-btn">
-                  Envoyer le message
+                  {copy.contact.send}
                   <i className="bi bi-send"></i>
                 </button>
 
@@ -208,14 +205,14 @@ function Contact() {
         </div>
       </div>
 
-      <div className="floating-contact" aria-label="Contacts rapides">
+      <div className="floating-contact" aria-label={copy.contact.quickContacts}>
         <a
           href="mailto:ehnobahinfiene@gmail.com"
           className="floating-contact-button floating-mail"
-          aria-label="Envoyer un e-mail"
+          aria-label={copy.contact.sendEmail}
         >
           <i className="bi bi-envelope-fill" aria-hidden="true"></i>
-          <span>E-mail</span>
+          <span>{copy.contact.email}</span>
         </a>
 
         <a
@@ -223,7 +220,7 @@ function Contact() {
           className="floating-contact-button floating-whatsapp"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Contacter via WhatsApp"
+          aria-label={copy.contact.contactWhatsapp}
         >
           <i className="bi bi-whatsapp" aria-hidden="true"></i>
           <span>WhatsApp</span>

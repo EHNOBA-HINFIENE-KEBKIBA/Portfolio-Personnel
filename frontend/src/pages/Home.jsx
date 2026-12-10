@@ -1,7 +1,10 @@
 
+import { usePreferences } from '../preferences';
 import '../styles/Home.css';
 
 function Home() {
+  const { copy } = usePreferences();
+
   return (
     <section id="accueil" className="home-section">
       <div className="container">
@@ -9,38 +12,25 @@ function Home() {
 
           {/* Présentation */}
           <div className="col-lg-7 order-2 order-lg-1">
-            <p className="intro-text">
-              BIENVENUE SUR MON PORTFOLIO
-            </p>
+            <p className="intro-text">{copy.home.intro}</p>
 
             <h1>
-              Bonjour, je suis{' '}
+              {copy.home.greeting}{' '}
               <span>EHNOBA HINFIENE KEBKIBA</span>
             </h1>
 
-            <h2>Développeur full-stack</h2>
+            <h2>{copy.home.role}</h2>
 
-            <p className="description">
-              Passionné par le développement logiciel, les nouvelles
-              technologies et l’intelligence artificielle, je conçois
-              des solutions numériques innovantes pour répondre aux
-              défis du quotidien. Curieux et toujours animé par l'envie
-              d'apprendre, j'explore constamment de nouvelles
-              technologies afin d'améliorer mes compétences et de
-              transformer mes idées en projets concrets. Mon objectif
-              est de créer des applications utiles, modernes et
-              performantes, tout en contribuant à l'évolution du monde
-              numérique.
-            </p>
+            <p className="description">{copy.home.description}</p>
 
             <div className="home-buttons">
               <a href="#projets" className="btn btn-primary">
-                Découvrir mes projets
+                {copy.home.projectsButton}
                 <i className="bi bi-arrow-down-right"></i>
               </a>
 
               <a href="#contact" className="btn btn-outline-info">
-                Me contacter
+                {copy.home.contactButton}
                 <i className="bi bi-envelope"></i>
               </a>
             </div>
@@ -48,12 +38,12 @@ function Home() {
 
           {/* Photo */}
           <div className="col-lg-5 text-center order-1 order-lg-2">
-            <div className="home-portrait" aria-label="Développeur Full-Stack">
+            <div className="home-portrait" aria-label={copy.home.role}>
               <div className="portrait-glow"></div>
               <div className="portrait-initials">
                 <img
                   src={`${import.meta.env.BASE_URL}images/profile.webp`}
-                  alt="EHNOBA HINFIENE KEBKIBA"
+                  alt={copy.home.portraitAlt}
                 />
               </div>
               <span className="tech-badge tech-badge-react">
