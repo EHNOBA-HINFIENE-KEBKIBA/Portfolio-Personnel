@@ -207,6 +207,8 @@
 .mobile-drawer .nav-link span {
   grid-column: 1;
   grid-row: 1;
+  justify-self: end;
+  text-align: right;
 }
 
 .mobile-drawer .nav-link::after {
