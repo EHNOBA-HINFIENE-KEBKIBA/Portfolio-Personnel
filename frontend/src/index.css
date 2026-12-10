@@ -1,0 +1,169 @@
+
+/* =================================
+   1. Variables globales
+================================= */
+
+:root {
+  --primary-color: #35b8ff;
+  --secondary-color: #087ea4;
+  --dark-color: #07111f;
+  --dark-light: #0d1c2e;
+  --text-color: #edf5fb;
+  --text-muted: #a4b5c7;
+  --white-color: #ffffff;
+  --transition: all 0.3s ease;
+}
+
+/* =================================
+   2. Réinitialisation
+================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background-color: var(--dark-color);
+  color: var(--text-color);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* =================================
+   3. Titres des sections
+================================= */
+
+section {
+  padding: 90px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-title p {
+  color: var(--primary-color);
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.section-title h2 {
+  color: var(--white-color);
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* =================================
+   4. Boutons
+================================= */
+
+.btn {
+  padding: 12px 25px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--dark-color);
+}
+
+.btn-primary:hover {
+  background-color: var(--secondary-color);
+  border-color: var(--secondary-color);
+  color: var(--white-color);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(53, 184, 255, 0.55);
+  outline-offset: 3px;
+}
+
+.footer-section {
+  padding: 42px 0 24px;
+  background: #050d18;
+  border-top: 1px solid rgba(53, 184, 255, 0.12);
+  color: #a4b5c7;
+}
+
+.footer-brand {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.footer-brand span {
+  color: var(--primary-color);
+}
+
+.footer-section p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: flex-end;
+  gap: 24px;
+}
+
+.footer-links a {
+  color: #cbd6e2;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.footer-links a:hover {
+  color: var(--primary-color);
+}
+
+.footer-section hr {
+  margin: 28px 0 20px;
+  border-color: rgba(255, 255, 255, 0.08);
+  opacity: 1;
+}
+
+/* =================================
+   5. Responsive
+================================= */
+
+@media (max-width: 768px) {
+  section {
+    padding: 65px 0;
+  }
+
+  .section-title h2 {
+    font-size: 1.8rem;
+  }
+
+  .footer-links {
+    justify-content: flex-start;
+    margin-top: 20px;
+  }
+}

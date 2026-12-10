@@ -1,0 +1,93 @@
+
+.services-section {
+  position: relative;
+  padding: 100px 0;
+  background: linear-gradient(135deg, #061522, #0a1d2d);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.services-section::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(0, 210, 255, 0.08);
+  filter: blur(100px);
+  top: 20%;
+  right: -100px;
+  pointer-events: none;
+}
+
+.services-section .section-title {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.services-section .section-title p {
+  color: #00d9ff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.services-section .section-title h2 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.service-card {
+  position: relative;
+  padding: 30px 22px;
+  background: linear-gradient(145deg, #10283b, #0b1d2c);
+  border: 1px solid rgba(0, 217, 255, 0.15);
+  border-radius: 15px;
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: #00d9ff;
+  box-shadow: 0 10px 30px rgba(0, 217, 255, 0.12);
+}
+
+.service-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 217, 255, 0.1);
+  border-radius: 15px;
+}
+
+.service-icon i {
+  font-size: 30px;
+  color: #00d9ff;
+}
+
+.service-card h3 {
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.service-card p {
+  color: #aebdca;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .services-section {
+    padding: 75px 0;
+  }
+
+  .services-section .section-title h2 {
+    font-size: 29px;
+  }
+}

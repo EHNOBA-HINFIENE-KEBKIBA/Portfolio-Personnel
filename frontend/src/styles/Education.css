@@ -1,0 +1,274 @@
+
+.education-section {
+  position: relative;
+  padding: 100px 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #06111e 0%, #020b16 55%, #081827 100%);
+  color: #ffffff;
+}
+
+.education-section::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  right: -220px;
+  bottom: 20px;
+  background: #00bfff;
+  opacity: 0.07;
+  filter: blur(130px);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.education-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* TITRE */
+.education-section .section-title {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.education-section .section-title p {
+  color: #00bfff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.education-section .section-title h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 18px;
+  color: #ffffff;
+  font-size: 2.5rem;
+  font-weight: 750;
+  margin-bottom: 14px;
+}
+
+.education-section .section-title h2::after {
+  content: "";
+  position: absolute;
+  width: 65px;
+  height: 3px;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 5px;
+  background: #00bfff;
+}
+
+.education-section .section-title span {
+  display: block;
+  max-width: 650px;
+  margin: auto;
+  color: #b8c7d9;
+  line-height: 1.7;
+}
+
+/* GRILLE DE FORMATIONS */
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: auto;
+  align-items: stretch;
+}
+
+/* CARTES */
+.education-card {
+  position: relative;
+  min-width: 0;
+  min-height: 310px;
+  height: 100%;
+  padding: 30px 32px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    145deg,
+    rgba(11, 29, 46, 0.97),
+    rgba(5, 18, 31, 0.97)
+  );
+  border: 1px solid rgba(0, 191, 255, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  isolation: isolate;
+}
+
+.education-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 28px;
+  width: 3px;
+  height: 56px;
+  border-radius: 0 4px 4px 0;
+  background: #00bfff;
+  z-index: -1;
+}
+
+.education-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 191, 255, 0.48);
+  box-shadow: 0 18px 40px rgba(0, 191, 255, 0.08);
+}
+
+/* HAUT DE LA CARTE */
+.education-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.education-number {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: rgba(0, 191, 255, 0.09);
+  border: 1px solid rgba(0, 191, 255, 0.28);
+  color: #00bfff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.education-status {
+  color: #8de5ff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: rgba(0, 191, 255, 0.08);
+  border: 1px solid rgba(0, 191, 255, 0.12);
+}
+
+/* CONTENU */
+.education-period {
+  color: #00bfff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  margin-bottom: 10px;
+}
+
+.education-card h3 {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.education-card h4 {
+  min-height: 48px;
+  color: #d5e2ef;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+
+.education-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #98aac0;
+  font-size: 0.85rem;
+  margin-bottom: 18px;
+}
+
+.education-location i {
+  color: #00bfff;
+  font-size: 0.95rem;
+}
+
+.education-description {
+  margin-top: auto;
+  margin-bottom: 0;
+  padding-top: 16px;
+  color: #b8c7d9;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  border-top: 1px solid rgba(0, 191, 255, 0.1);
+}
+
+.education-card:last-child {
+  border-color: rgba(0, 191, 255, 0.28);
+  background: linear-gradient(
+    145deg,
+    rgba(12, 33, 53, 0.98),
+    rgba(5, 20, 34, 0.98)
+  );
+}
+
+.education-card:last-child .education-status {
+  color: #031321;
+  background: #00bfff;
+  border-color: #00bfff;
+}
+
+/* TABLETTES */
+@media (max-width: 991px) {
+  .education-section {
+    padding: 80px 0;
+  }
+
+  .education-grid {
+    max-width: 760px;
+  }
+
+  .education-card {
+    min-height: 300px;
+  }
+}
+
+/* TABLETTES ET MOBILES */
+@media (max-width: 768px) {
+  .education-section {
+    padding: 65px 0;
+  }
+
+  .education-section .section-title {
+    margin-bottom: 40px;
+  }
+
+  .education-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .education-card {
+    min-height: 270px;
+    padding: 25px;
+  }
+
+  .education-section .section-title h2 {
+    font-size: 2rem;
+  }
+
+  .education-card h4 {
+    min-height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .education-card {
+    transition: none;
+  }
+
+  .education-card:hover {
+    transform: none;
+  }
+}

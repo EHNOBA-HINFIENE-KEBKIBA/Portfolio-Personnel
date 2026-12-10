@@ -1,0 +1,176 @@
+
+/* SECTION COMPETENCES */
+.competences-section {
+  position: relative;
+  padding: 100px 0;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #06111e 0%,
+    #020b16 55%,
+    #081827 100%
+  );
+}
+
+.competences-section::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  left: -180px;
+  top: 100px;
+  background: #00bfff;
+  opacity: 0.08;
+  filter: blur(110px);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.competences-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* TITRE */
+.competences-section .section-title {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.competences-section .section-title p {
+  color: #00bfff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.competences-section .section-title h2 {
+  color: #ffffff;
+  font-size: 2.5rem;
+  font-weight: 750;
+  display: inline-block;
+  position: relative;
+  padding-bottom: 18px;
+}
+
+.competences-section .section-title h2::after {
+  content: "";
+  position: absolute;
+  width: 65px;
+  height: 3px;
+  background: #00bfff;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 5px;
+}
+
+/* CARTES */
+.competence-card {
+  height: 100%;
+  min-height: 350px;
+  padding: 28px 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(11, 29, 46, 0.97),
+    rgba(5, 18, 31, 0.97)
+  );
+  border: 1px solid rgba(0, 191, 255, 0.15);
+  border-radius: 18px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  transition: all 0.35s ease;
+}
+
+.competence-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(0, 191, 255, 0.6);
+  box-shadow: 0 15px 40px rgba(0, 191, 255, 0.08);
+}
+
+/* TITRES DES CARTES */
+.competence-card h3 {
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(0, 191, 255, 0.2);
+}
+
+/* LISTE DES TECHNOLOGIES */
+.competence-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
+
+/* VIGNETTES */
+.competence-item {
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 5px;
+  background: rgba(0, 191, 255, 0.04);
+  border: 1px solid rgba(0, 191, 255, 0.09);
+  border-radius: 12px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.competence-item:hover {
+  background: rgba(0, 191, 255, 0.1);
+  border-color: rgba(0, 191, 255, 0.4);
+  transform: translateY(-4px);
+}
+
+/* LOGOS */
+.competence-item i {
+  font-size: 2.3rem;
+  color: #ffffff;
+}
+
+/* NOMS */
+.competence-item span {
+  color: #d5e2ef;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.competence-item small {
+  color: #00bfff;
+  font-size: 0.68rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 991px) {
+  .competences-section {
+    padding: 80px 0;
+  }
+
+  .competence-card {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 576px) {
+  .competences-section {
+    padding: 65px 0;
+  }
+
+  .competences-section .section-title h2 {
+    font-size: 2rem;
+  }
+
+  .competence-card {
+    min-height: auto;
+    padding: 25px 20px;
+  }
+
+  .competence-item {
+    min-height: 95px;
+  }
+}
