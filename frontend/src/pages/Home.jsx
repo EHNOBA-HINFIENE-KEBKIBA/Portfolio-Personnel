@@ -52,7 +52,7 @@ function Home() {
               <div className="portrait-glow"></div>
               <div className="portrait-initials">
                 <img
-                  src="/images/profile.webp"
+                  src={`${import.meta.env.BASE_URL}images/profile.webp`}
                   alt="EHNOBA HINFIENE KEBKIBA"
                 />
               </div>
